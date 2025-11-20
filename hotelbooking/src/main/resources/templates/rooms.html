@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rooms</title>
+</head>
+<body>
+<h2>Available Rooms</h2>
+<table>
+    <thead>
+    <tr>
+        <th>id</th>
+        <th>Number</th>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Capacity</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="room : ${rooms}">
+    <td th:text="${room.id}"></td>
+        
+        <td th:text="${room.number}"></td>
+        <td th:text="${room.type}"></td>
+        <td th:text="${room.price}"></td>
+        <td th:text="${room.capacity}"></td>
+        <td><a th:href="@{'/book/' + ${room.id}}">Book</a></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

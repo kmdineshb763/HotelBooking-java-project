@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bookings</title>
+</head>
+<body>
+<h2>Your Bookings</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Room Number</th>
+        <th>User</th>
+        <th>Check-In</th>
+        <th>Check-Out</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="booking : ${bookings}">
+       
+        <td th:text="${booking.userName}"></td>
+        <td th:text="${booking.checkInDate}"></td>
+        <td th:text="${booking.checkOutDate}"></td>
+        <td th:text="${booking.status}"></td>
+        <td>
+            <a th:if="${booking.status == 'BOOKED'}"
+               th:href="@{'/cancel/' + ${booking.id}}"
+               onclick="return confirm('Cancel this booking?')">Cancel</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/">Back to Rooms</a>
+</body>
+</html>
